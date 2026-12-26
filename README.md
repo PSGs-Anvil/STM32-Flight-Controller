@@ -1,12 +1,10 @@
-# HADES Flight Controller · PSG Rev A
+# STM32 Flight Controller · PSG Rev A
 
 A four-layer flight controller with two STM32 processors on a 100 × 60 mm board. The STM32F405 handles navigation sensors and GPS. The STM32H753 handles flight control and communicates with the F405 over UART.
 
-This is my KiCad 10 adaptation of [Philip Salmony’s HADES](https://github.com/pms67/HadesFCS/tree/master/Hardware/Hades). I kept the original board layout and most of the routing. The main circuit change fixes the barometer reset and interrupt wiring.
+This is my KiCad 10 adaptation of [the original design by Philip Salmony](https://github.com/pms67/HadesFCS/tree/master/Hardware/Hades). I kept the original board layout and most of the routing. The main circuit change fixes the barometer reset and interrupt wiring.
 
 [Six-sheet schematic](docs/Hades.pdf) · [Board layout](Hades.kicad_pcb) · [Bill of materials](BOM.csv) · [Design checks](#design-checks)
-
-![Front of the HADES board with the power stage on the left and two STM32 processors](docs/Front.png)
 
 ## Board layout
 
@@ -18,8 +16,6 @@ The XT60 input, current shunt and buck converter occupy the left side. The eight
 | Flight control | STM32H753VI, PCA9685, W25N01GV | [Processor](FCC.kicad_sch) · [Peripherals](FCCPeripherals.kicad_sch) |
 | Navigation | STM32F405RG, BMI088, IIS2MDC, TMP100, MPRLS, MAX-8Q | [Processor](NAVC.kicad_sch) · [Sensors](NAVCPeripherals.kicad_sch) |
 | Programming and diagnostics | Separate SWD headers, Micro-USB and USB-to-UART interfaces | [Connections](Connections.kicad_sch) |
-
-![KiCad layout showing the copper pours, routed signals and connector placement](docs/LAYOUT.png)
 
 ## Barometer correction
 
@@ -34,9 +30,7 @@ Check for a software workaround in any V1 firmware before using it with Rev A. F
 
 ## Opening the project
 
-Download or clone the full repository and open [Hades.kicad_pro](Hades.kicad_pro) in KiCad 10. Start with the power sheet and follow the five sheet links. The project includes a [symbol library](HadesPSG.kicad_sym) and [45 local footprints](HadesPSG.pretty). Keep the library tables and model files with the project. Some 3D models are illustrative or missing.
-
-![Back of the board showing the HADES PSG revision, connector pin labels and maker signature](docs/Back.png)
+Download or clone the full repository and open [the project file](Hades.kicad_pro) in KiCad 10. Start with the power sheet and follow the five sheet links. The project includes a [symbol library](HadesPSG.kicad_sym) and [45 local footprints](HadesPSG.pretty). Keep the library tables and model files with the project. Some 3D models are illustrative or missing.
 
 ## Design checks
 
