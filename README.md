@@ -6,9 +6,15 @@ This is my KiCad 10 adaptation of [the original design by Philip Salmony](https:
 
 [Six-sheet schematic](docs/Hades.pdf) · [Board layout](Hades.kicad_pcb) · [Bill of materials](BOM.csv) · [Design checks](#design-checks)
 
+![Front 3D view of the dual-STM32 flight controller](docs/FRONT-PSG.png)
+
+*Front preview with proposed STM32 lettering. The PCB source retains its original silkscreen.*
+
 ## Board layout
 
 The XT60 input, current shunt and buck converter occupy the left side. The eight PWM outputs sit along the top edge. The F405 sits near the sensor cluster, with the GPS module and SMA connector in the lower left. The larger STM32H753 on the right has its own debug header, flash and EEPROM.
+
+![Full KiCad layout showing the copper pours and routed signals](docs/BOARD.svg)
 
 | Circuit | Parts | Schematic |
 | --- | --- | --- |
